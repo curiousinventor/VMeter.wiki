@@ -34,4 +34,4 @@ To program the Atmel chip after it's already soldered, we rigged up a jig to con
 
 Also note the pad D7 near the right edge which if connected to GND will reset the VMeter into its bootloader if a firmware upgrade is faulty. It's possible to do this even when the entire device is glued together, although we typically test new firmware on an unassembled version.
 
-As an alternative to installing the bootloader and then using that to install the firmware, you can also just use the ELF file to load in the fuse settings, eeprom default settings and firmware in one operation. This is what we use in production to program the chips before soldering to the board.
+As an alternative to installing the bootloader and then using that to install the firmware, you can also just use the [ELF file](https://github.com/curiousinventor/VMeter/raw/master/Software/v1.28_vmeter_firmware_bootloader_LOCKED.elf) to load in the fuse settings, eeprom default settings and firmware in one operation within AVR studio. This is what we use in production to program the chips before soldering to the board.
