@@ -22,4 +22,16 @@ Open a command prompt and type **make** and that should be it!
 To load the firmware on a VMeter, follow the instruction for [firmware upgrading](http://vmeter.net/upgrading-firmware-new/). This entails sending a special command to the VMeter so it resets in bootloader mode as a HID USB device.
 
 
-If you're starting from a completely blank chip, you'll need to install the bootloader using something like Atmel's [Dragon](http://www.atmel.com/tools/AVRDRAGON.aspx) (can re-write the chip after it's already soldered) along with AVR Studio. The one tricky setting in AVR Studio is to make sure the bootloader is 2kB or 1024 words.
+If you're starting from a completely blank chip, you'll need to set the FUSE bytes (configuration bytes) on the Atmel chip and install the bootloader using something like Atmel's [Dragon](http://www.atmel.com/tools/AVRDRAGON.aspx) (can re-write the chip after it's already soldered) along with AVR Studio. The one tricky setting in AVR Studio is to make sure the bootloader is 2kB or 1024 words. The bootloader is the HID one inside LUFA. (This bootloader was one of the smallest ones we could find for this chip, using 2kB or 12.5% of the chip's total space).
+
+Full AVR Studio Fuse settings:
+
+![](https://raw.githubusercontent.com/curiousinventor/VMeter/master/Hardware/vmeter_fuse_settings.png)
+
+To program the Atmel chip after it's already soldered, we rigged up a jig to connect to the exposed ISP pads:
+
+![](https://raw.githubusercontent.com/curiousinventor/VMeter/master/Hardware/vmeter_isp_connections.jpg)
+
+Also note the pad D7 near the right edge which if connected to GND will reset the VMeter into its bootloader if a firmware upgrade is faulty. It's possible to do this even when the entire device is glued together, although we typically test new firmware on an unassembled version.
+
+As an alternative to installing the bootloader and then using that to install the firmware, you can also just use the ELF file to load in the fuse settings, eeprom default settings and firmware in one operation. This is what we use in production to program the chips before soldering to the board.
