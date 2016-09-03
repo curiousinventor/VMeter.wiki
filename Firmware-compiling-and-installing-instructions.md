@@ -6,6 +6,7 @@ Pre-reqs (the versions of these are important):
 * AVR Toolchain ver 3.0.149 
     * (avr-gcc should output gcc version 4.4.3 (AVR_Toolchain_3.0_149)).
     * No direct link available, unfortunately. Happy to provide if you contact. Dependency on this version is due to usage of a pre-compiled library for the capacitive sensing.
+    * John H just found a download link for the AVR toolchain you will need. Thanks! [http://www.atmel.com/images/avr-toolchain-installer-3.0.0.240-win32.win32.x86.exe](http://www.atmel.com/images/avr-toolchain-installer-3.0.0.240-win32.win32.x86.exe)
 * QTouch, Atmel's cap touch library. Necessary files are included in this repository.
 * HID Bootloader, the program used to push new firmware out to the VMeter. Compiled versions for Windows and Mac are already included in this repository (hid_bootloader_cli).
 
